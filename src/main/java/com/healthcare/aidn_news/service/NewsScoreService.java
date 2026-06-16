@@ -11,14 +11,16 @@ public class NewsScoreService {
  public int calculate(List<MeasurementDto> measurements) {
 
   int total = 0;
-
+ if(measurements.stream().anyMatch(m -> m.getValue() == null)){
+   throw new IllegalArgumentException("All measurements are required");
+  }
   for (MeasurementDto measurement : measurements) {
 
    switch (measurement.getType()) {
 
-    case TEMP -> total += calculateTempScore(measurement.getValue());
-    case HR -> total += calculateHrScore(measurement.getValue());
-    case RR -> total += calculateRrScore(measurement.getValue());
+    case TEMPERATURE -> total += calculateTempScore(measurement.getValue());
+    case HEART_RATE -> total += calculateHrScore(measurement.getValue());
+    case RESPIRATORY_RATE -> total += calculateRrScore(measurement.getValue());
    }
   }
 
@@ -28,12 +30,12 @@ public class NewsScoreService {
  private int calculateTempScore(int value) {
 
   if (value > 31 && value <= 35) return 3;
-  if (value > 35 && value <= 36) return 1;
+  if (value == 36) return 1;
   if (value > 36 && value <= 38) return 0;
-  if (value > 38 && value <= 39) return 1;
+  if (value == 39) return 1;
   if (value > 39 && value <= 42) return 2;
 
-  throw new IllegalArgumentException("Invalid TEMP value");
+  throw new IllegalArgumentException("Body Temperature value must be between 32 and 42");
  }
 
  private int calculateHrScore(int value) {
@@ -45,7 +47,7 @@ public class NewsScoreService {
   if (value > 110 && value <= 130) return 2;
   if (value > 130 && value <= 220) return 3;
 
-  throw new IllegalArgumentException("Invalid HR value");
+  throw new IllegalArgumentException("Heart Rate value must be between 26 and 220");
  }
 
  private int calculateRrScore(int value) {
@@ -56,6 +58,6 @@ public class NewsScoreService {
   if (value > 20 && value <= 24) return 2;
   if (value > 24 && value <= 60) return 3;
 
-  throw new IllegalArgumentException("Invalid RR value");
+  throw new IllegalArgumentException("Respiratory Rate value must be between 4 and 60");
  }
 }

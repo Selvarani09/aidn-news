@@ -1,2 +1,3 @@
 package com.healthcare.aidn_news.model;
-public enum MeasurementType { TEMP, HR, RR }
+
+public enum MeasurementType {TEMPERATURE, HEART_RATE, RESPIRATORY_RATE}
